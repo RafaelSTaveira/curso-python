@@ -1,0 +1,27 @@
+class Cliente:
+    def __init__(self, nome, email, cpf, saldo_inicial=0):
+        self.nome = nome
+        self.email = email
+        self.__cpf = cpf
+        self.__saldo = saldo_inicial
+    def get_cpf(self):
+        return self.__cpf
+    def get_saldo(self):
+        return self.__saldo
+    def adicionar_saldo(self, valor):
+        if valor > 0:
+            self.__saldo += valor
+            return True
+        return False
+    def exibir_dados(self):
+        return f"Cliente: {self.nome}, Email: {self.email}"
+    
+# Exemplo de uso:
+c1 = Cliente("Ana Silva", "ana@email.com",
+"123.456.789-00", 1000)
+print(c1.nome) # Ana Silva
+print(c1.email) # ana@email.com
+print(c1.get_cpf()) # 123.456.789-00
+print(c1.get_saldo()) # 1000
+c1.adicionar_saldo(500)
+print(c1.get_saldo()) # 1500

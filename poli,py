@@ -1,0 +1,31 @@
+class Veiculo:
+    def __init__(self, marca, velocidade):
+        self.marca = marca
+        self.velocidade = velocidade
+    def mover(self):
+        return f"Veículo {self.marca} se movendo"
+    
+class Carro(Veiculo):
+    def ligar_motor(self):
+        return f"Motor do carro {self.marca} ligado"
+    
+    def mover(self):
+        self.ligar_motor()
+        return f"Carro {self.marca} acelerando até {self.velocidade} km/h"
+    
+class Bicicleta(Veiculo):
+    def pedalar(self):
+        return f"Bicileta {self.marca} pedalando"
+    def mover(self):
+        self.pedalar()
+        return f"Bicicleta {self.marca} pedalando a {self.velocidade} km/h"
+
+
+# Teste das classes
+veiculos = [
+    Carro("Toyota", 120),
+    Bicicleta( "Caloi", 25)
+]
+
+for v in veiculos:
+    print(v.mover())

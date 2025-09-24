@@ -1,0 +1,9 @@
+Inicio
+
+Leia Nota1
+Leia Nota2
+
+Se (Nota1 + Nota2)/2 >= 6
+	Então Aprovado
+Senão 
+	Reprovado
